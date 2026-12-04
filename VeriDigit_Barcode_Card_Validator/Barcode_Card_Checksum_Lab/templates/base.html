@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An educational barcode and card checksum validation lab.">
+    <title>{% block title %}VeriDigit Lab{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <span class="brand-mark">✓</span>
+            <span>VERIDIGIT<span class="brand-light">LAB</span></span>
+        </a>
+        <a class="top-link" href="{{ url_for('dashboard') }}">Main dashboard</a>
+    </header>
+
+    <main class="page-shell">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <span>Educational checksum demonstration</span>
+        <span>Barcode · Card · Error detection</span>
+    </footer>
+</body>
+</html>

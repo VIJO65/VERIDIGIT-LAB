@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Checksum Lab | Dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">VALIDATION & ERROR DETECTION</p>
+    <h1>Every digit has a job.</h1>
+    <p class="hero-copy">
+        Explore how check digits detect typing mistakes. Choose one of the two lab modules to calculate,
+        validate, and simulate errors.
+    </p>
+</section>
+
+<section class="module-grid" aria-label="Choose a validation module">
+    <a class="module-card barcode-card" href="{{ url_for('barcode_page') }}">
+        <div class="module-icon barcode-icon" aria-hidden="true">▥</div>
+        <div class="module-text">
+            <p class="eyebrow">MODULE 01</p>
+            <h2>Barcode Number</h2>
+            <p>Validate GTIN barcode numbers using the GS1 Modulo 10 check-digit method.</p>
+            <span class="card-action">Open barcode lab <span aria-hidden="true">→</span></span>
+        </div>
+    </a>
+
+    <a class="module-card card-card" href="{{ url_for('card_page') }}">
+        <div class="module-icon payment-icon" aria-hidden="true">▤</div>
+        <div class="module-text">
+            <p class="eyebrow">MODULE 02</p>
+            <h2>Card Number</h2>
+            <p>Explore the Luhn checksum with synthetic test numbers and typing-error simulations.</p>
+            <span class="card-action">Open card lab <span aria-hidden="true">→</span></span>
+        </div>
+    </a>
+</section>
+
+<section class="notice dashboard-notice">
+    <strong>Important demo notice</strong>
+    <p>Use synthetic test numbers only in the card module. Never enter real bank-card details, CVVs, PINs, or payment credentials. A valid checksum does not mean a card is real, active, or authorized.</p>
+</section>
+{% endblock %}

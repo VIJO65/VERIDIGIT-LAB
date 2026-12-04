@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="module-heading" data-module="{{ module }}">
+    <div>
+        <a class="back-link" href="{{ url_for('dashboard') }}">← Back to the two modules</a>
+        <p class="eyebrow">{{ "MODULE 01" if module == "barcode" else "MODULE 02" }} · {{ algorithm_name }}</p>
+        <h1>{{ page_title }}</h1>
+        <p class="hero-copy">{{ page_subtitle }}</p>
+    </div>
+    <div class="algorithm-pill">{{ algorithm_name }}</div>
+</div>
+
+<div class="workflow-grid">
+    <section class="panel">
+        <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div>
+                <h2>Calculate a check digit</h2>
+                <p>Enter the digits before the final check digit.</p>
+            </div>
+        </div>
+        <form id="calculate-form" class="form-stack">
+            <label for="calculate-input">{{ calculate_label }}</label>
+            <input id="calculate-input" name="data_digits" type="text" inputmode="numeric"
+                   autocomplete="off" placeholder="{{ calculate_placeholder }}" required>
+            <small>{{ calculate_hint }}</small>
+            <button class="button button-primary" type="submit">Calculate check digit</button>
+        </form>
+        <div id="calculate-result" class="result-box" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <span class="step-number">02</span>
+            <div>
+                <h2>Validate a complete number</h2>
+                <p>Check whether its final digit matches the algorithm.</p>
+            </div>
+        </div>
+        <form id="validate-form" class="form-stack">
+            <label for="validate-input">{{ number_label }}</label>
+            <input id="validate-input" name="number" type="text" inputmode="numeric"
+                   autocomplete="off" placeholder="{{ full_placeholder }}" required>
+            <small>{{ length_hint }}</small>
+            <button class="button button-primary" type="submit">Validate number</button>
+        </form>
+        <div id="validate-result" class="result-box" aria-live="polite" hidden></div>
+        <button id="use-suggested-button" class="button button-secondary use-suggested" type="button" hidden>
+            Use recomputed reference for simulation
+        </button>
+    </section>
+</div>
+
+<section class="panel simulation-panel">
+    <div class="panel-heading">
+        <span class="step-number">03</span>
+        <div>
+            <h2>Simulate typing errors</h2>
+            <p>Start with a valid reference number, introduce a typing mistake, and see whether the checksum catches it.</p>
+        </div>
+    </div>
+
+    <div class="reference-strip">
+        <span>Current valid reference number</span>
+        <strong id="reference-number">No valid reference selected yet</strong>
+    </div>
+
+    <div class="simulation-controls">
+        <div class="form-stack">
+            <label for="error-type">Choose a typing mistake</label>
+            <select id="error-type">
+                <option value="single_digit">One wrong digit</option>
+                <option value="adjacent_swap">Swap two adjacent digits</option>
+                <option value="non_adjacent_swap">Swap two non-adjacent digits</option>
+                <option value="multiple_digit">Change multiple digits</option>
+            </select>
+        </div>
+        <button id="run-simulation" class="button button-primary" type="button" disabled>Run selected simulation</button>
+        <button id="run-all-simulations" class="button button-outline" type="button" disabled>Run all error tests</button>
+    </div>
+
+    <div id="simulation-message" class="message-line" aria-live="polite"></div>
+    <div id="simulation-results" class="simulation-results" aria-live="polite"></div>
+</section>
+
+<section class="panel report-panel">
+    <div class="panel-heading">
+        <span class="step-number">04</span>
+        <div>
+            <h2>Error detection report</h2>
+            <p>Every simulation is recorded in this app's SQLite database.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><span>Total tests</span><strong id="stat-total">0</strong></div>
+        <div class="stat-card"><span>Errors detected</span><strong id="stat-detected">0</strong></div>
+        <div class="stat-card"><span>Errors unnoticed</span><strong id="stat-undetected">0</strong></div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Error type</th>
+                    <th>Tests</th>
+                    <th>Detected</th>
+                    <th>Unnoticed</th>
+                </tr>
+            </thead>
+            <tbody id="stats-table">
+                <tr><td colspan="4" class="empty-cell">No simulations have been run yet.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="notice">
+    <strong>How to read the result</strong>
+    <p><b>Detected</b> means the modified number failed the checksum. <b>Undetected</b> means the modified number still passed the checksum. A checksum only checks the digit pattern; it does not prove that a product barcode is genuine or that a payment card is active.</p>
+</section>
+{% endblock %}
